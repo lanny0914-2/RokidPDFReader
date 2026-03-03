@@ -1,0 +1,219 @@
+﻿:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --dead-zone-bottom: 10vh;
+  --bg-0: #0a1220;
+  --bg-1: #101c2f;
+  --panel: #16243a;
+  --panel-soft: #1c2d47;
+  --ink: #eaf3ff;
+  --ink-soft: #9cb4d4;
+  --accent: #55d6ff;
+  --accent-2: #20f2b2;
+  --stroke: rgba(148, 191, 255, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.35;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 500px at 20% -10%, rgba(85, 214, 255, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 85% 0%, rgba(32, 242, 178, 0.12), transparent 62%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-0));
+  overflow: hidden;
+  height: 100vh;
+}
+
+#app {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--dead-zone-bottom);
+  padding: 12px 14px;
+  overflow: hidden;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(22, 36, 58, 0.92), rgba(16, 28, 47, 0.92));
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 18px;
+  letter-spacing: 0.2px;
+  margin: 2px 0 6px;
+  color: var(--ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  grid-auto-rows: auto;
+  gap: 4px;
+  align-items: center;
+  width: fit-content;
+  max-width: 25vw;
+  min-width: 240px;
+}
+
+.row button {
+  padding: 2px 3px;
+  border-radius: 6px;
+  border: 1px solid var(--stroke);
+  background: var(--panel-soft);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 6px;
+  line-height: 1.1;
+}
+
+.row button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.zoomLabel {
+  padding: 1px 2px;
+  border: 1px solid var(--stroke);
+  background: rgba(12, 24, 40, 0.75);
+  border-radius: 4px;
+  min-width: 18px;
+  text-align: center;
+  color: var(--ink);
+  font-size: 6px;
+  line-height: 1.1;
+}
+
+#status {
+  grid-column: 1 / -1;
+  opacity: 1;
+  font-size: 5px;
+  color: var(--ink-soft);
+  max-width: 25vw;
+  min-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.library {
+  margin-top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: auto;
+  min-height: 64px;
+  max-height: 22vh;
+  flex: 0 0 auto;
+  padding-right: 2px;
+  scroll-padding-bottom: 16px;
+}
+
+.navItem,
+.dirItem,
+.pdfItem {
+  text-align: left;
+  padding: 5px 6px;
+  border-radius: 8px;
+  border: 1px solid var(--stroke);
+  background: rgba(28, 45, 71, 0.8);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 7px;
+  line-height: 1.1;
+}
+
+.navItem:active,
+.dirItem:active,
+.pdfItem:active {
+  transform: translateY(1px);
+}
+
+.canvasWrap {
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 140px;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  background: rgba(5, 10, 18, 0.85);
+  scroll-padding-bottom: 16px;
+}
+
+#pdfCanvas {
+  display: block;
+  width: auto;
+  height: auto;
+}
+
+.focusToggle {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + var(--dead-zone-bottom));
+  z-index: 1000;
+  padding: 6px 7px;
+  border-radius: 8px;
+  border: 2px solid rgba(85, 214, 255, 0.75);
+  background: rgba(9, 19, 33, 0.95);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 7px;
+  line-height: 1.1;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Highly visible boxed selection for controller nav */
+.library button.selected,
+.row button.selected,
+.focusToggle.selected {
+  outline: 4px solid var(--accent) !important;
+  outline-offset: 3px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #c3f3ff, #e8fffa) !important;
+  color: #031423 !important;
+  font-weight: 900 !important;
+  box-shadow: 0 0 0 2px rgba(8, 18, 30, 0.9), 0 0 20px rgba(85, 214, 255, 0.65) !important;
+}
+
+.library button.selected *,
+.row button.selected *,
+.focusToggle.selected * {
+  color: #031423 !important;
+}
+
+/* Keep focus toggle reachable while in PDF focus, hide sticky top controls */
+.wrap.pdfFocus h1,
+.wrap.pdfFocus .row,
+.wrap.pdfFocus .library {
+  display: none !important;
+}
+
+.wrap.pdfLoaded .library {
+  display: none !important;
+}
+
+.wrap.pdfFocus .canvasWrap {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+}

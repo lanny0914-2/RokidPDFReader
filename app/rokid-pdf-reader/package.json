@@ -1,0 +1,26 @@
+{
+    "name":  "rokid-pdf-reader",
+    "private":  true,
+    "version":  "0.0.0",
+    "type":  "module",
+    "scripts":  {
+                    "dev":  "vite",
+                    "build":  "tsc \u0026\u0026 vite build",
+                    "preview":  "vite preview",
+                    "test":  "vitest run",
+                    "test:watch":  "vitest"
+                },
+    "devDependencies":  {
+                            "typescript":  "~5.9.3",
+                            "vite":  "^7.2.4",
+                            "vitest":  "^3.2.4"
+                        },
+    "dependencies":  {
+                         "@capacitor/android":  "^8.0.2",
+                         "@capacitor/cli":  "^8.0.2",
+                         "@capacitor/core":  "^8.0.2",
+                         "@capacitor/filesystem":  "^8.1.0",
+                         "@capawesome/capacitor-file-picker":  "^8.0.1",
+                         "pdfjs-dist":  "^5.4.624"
+                     }
+}
